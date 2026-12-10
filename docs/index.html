@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar Nightmare — a realistic Moon-base mod suite for Stationeers</title>
+<meta name="description" content="A Stationeers mod suite about surviving on the Moon with what the last lander brought: dust, wear, inspection, repair, crew health.">
+<style>
+  :root {
+    --bg: #0e0f12; --panel: #16181d; --line: #2a2d35; --ink: #e8e6e1; --dim: #9a9890;
+    --accent: #e3b04b; --accent-ink: #1a1406; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--line);
+    background: radial-gradient(1200px 400px at 85% -10%, #2a2a2e 0%, transparent 60%), var(--bg); }
+  header .wrap { padding-top: 72px; padding-bottom: 56px; }
+  .kicker { font: 600 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -.02em; }
+  .lede { font-size: 20px; color: #cfccc4; max-width: 720px; margin: 0; }
+  .status { display: inline-block; margin-top: 24px; padding: 6px 12px; border: 1px solid var(--line);
+    border-radius: 999px; font: 13px/1.4 var(--mono); color: var(--dim); }
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -.01em; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--dim); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card p { margin: 0; color: #cfccc4; font-size: 15.5px; }
+  .core { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .core p { color: var(--accent-ink); }
+  .later { background: transparent; border-style: dashed; }
+  .loop { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: step; }
+  .loop .card { position: relative; padding-left: 52px; }
+  .loop .card::before { counter-increment: step; content: counter(step); position: absolute; left: 16px; top: 16px;
+    width: 24px; height: 24px; border-radius: 50%; background: var(--line); color: var(--ink);
+    font: 600 13px/24px var(--mono); text-align: center; }
+  .note { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--panel); }
+  ol.build { padding-left: 0; list-style: none; margin: 0; }
+  ol.build li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  ol.build li:first-child { border-top: 0; }
+  ol.build .n { font: 600 22px/1.2 var(--mono); color: var(--dim); }
+  ol.build li.first .n { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+  code { font-family: var(--mono); font-size: .92em; background: var(--panel); padding: 1px 6px; border-radius: 4px; }
+  footer { padding: 36px 0 60px; color: var(--dim); font-size: 14px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; } .lede { font-size: 18px; }
+    .loop { grid-template-columns: 1fr; }
+    header .wrap { padding-top: 48px; padding-bottom: 40px; }
+    section { padding: 40px 0; }
+    th:nth-child(2), td:nth-child(2) { width: 45%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Stationeers mod suite</div>
+    <h1>Lunar Nightmare</h1>
+    <p class="lede">The Moon as a logistics-and-maintenance game, modelled on NASA's planned south-pole Moon Base. No mining your way out: you have what the last lander brought, and you make it last.</p>
+    <span class="status">Concept / pre-alpha · no playable build yet</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Design pillars</h2>
+    <div class="grid">
+      <div class="card"><h3>Scarcity, not extraction</h3><p>No mining except regolith for berms, shielding and landing pads. Everything else arrives on cargo manifests.</p></div>
+      <div class="card"><h3>Dust drives everything</h3><p>Landings and airlock cycles spread dust; dust wears seals, panels, filters and tools.</p></div>
+      <div class="card"><h3>Inspect before you fix</h3><p>Parts carry a hidden quality value. Inspection reveals it and writes a work order with the accuracy the job needs.</p></div>
+      <div class="card"><h3>Crew are bodies</h3><p>Mass and bulk limit carrying. Dexterity and stamina drop with work; fitness and mood drift over weeks.</p></div>
+      <div class="card"><h3>Trade-offs, not chores</h3><p>Power vs. crew time vs. spares. Automatable with IC10 — at a cost.</p></div>
+      <div class="card"><h3>Sourced numbers</h3><p>Every constant cites its source, or says plainly that it's a design guess.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Core loop</h2>
+    <p class="muted">Every problem feeds the next.</p>
+    <div class="loop">
+      <div class="card"><p><strong>Resupply landing</strong> brings cargo — and dust.</p></div>
+      <div class="card"><p><strong>The plume</strong> blasts dust over the base.</p></div>
+      <div class="card"><p><strong>Dust</strong> settles on panels and seals and gets into airlocks.</p></div>
+      <div class="card"><p><strong>Wear:</strong> leaks, weaker panels, clogged filters — each with a running cost.</p></div>
+      <div class="card"><p><strong>Inspect → work order → repair:</strong> right tool, spare part, crew time, power. Tired hands can make it worse.</p></div>
+      <div class="card"><p><strong>Spares run out;</strong> the next manifest trades them against food and kits.</p></div>
+    </div>
+    <div class="note">Regolith landing pads cut plume damage — the big early investment that breaks the loop.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mod suite</h2>
+    <p class="muted">Feature mods depend only on Lunar Core, never on each other.</p>
+    <div class="grid">
+      <div class="card core"><h3>Lunar Core</h3><p>Shared dust field, wear API, item mass &amp; bulk, time scaling, seeded randomness, sourced parameter table, multiplayer sync.</p></div>
+      <div class="card"><h3>Preset (XML)</h3><p>"Lunar Nightmare" difficulty: no mining, adjusted recipes.</p></div>
+      <div class="card"><h3>Dust &amp; cleaning</h3><p>Deposition, airlock ingress, coverage-based cleaning that spends power, filters and brush heads; dust shields.</p></div>
+      <div class="card"><h3>Operations &amp; outcomes</h3><p>Tool use → seeded outcome → inspection → wear.</p></div>
+      <div class="card"><h3>Wear &amp; tools</h3><p>Each repair needs its own tool and spare part. Kits at airlocks; levers, pulleys and tool heads wear out.</p></div>
+      <div class="card"><h3>Crew health, body &amp; EVA</h3><p>Stamina, dexterity, fitness, mood, minor injuries; exercise and leisure; clumsy gloves.</p></div>
+      <div class="card"><h3>Time</h3><p>Crew day ≈ 2 h real time; the lunar light cycle runs on its own clock.</p></div>
+      <div class="card"><h3>Logistics &amp; construction</h3><p>Cargo manifests, resupply, prefab kits; rigging plans to move, mount and unmount.</p></div>
+      <div class="card"><h3>Regolith</h3><p>Scooping, berms, shielding, landing pads.</p></div>
+      <div class="card"><h3>Life support, food, power</h3><p>Filters, scrubbers, water loop, shipped food + crops; batteries through the dark.</p></div>
+      <div class="card"><h3>Mobility &amp; transport</h3><p>Carts and trolley hoists on paths, rovers.</p></div>
+      <div class="card later"><h3>Robots — later</h3><p>LArRE overhaul: off rails, on player-drawn paths, running mission programs.</p></div>
+      <div class="card later"><h3>Radiation — later</h3><p>Solar events, shelter, shielding.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Missions &amp; roles</h2>
+    <div class="grid">
+      <div class="card"><h3>Assembly</h3><p>Prepare the site and build from parts. Regolith caves can collapse; placement errors need rework.</p></div>
+      <div class="card"><h3>Maintenance</h3><p>Many worn parts; the order of repairs matters.</p></div>
+      <div class="card"><h3>Survival</h3><p>Random but survivable faults — airlock, EVA emergency, landing crash, missed delivery. Apollo 13 thinking.</p></div>
+      <div class="card"><h3>Mission control</h3><p>One player writes procedures as programs and the crew schedule. Players or robots carry them out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Build order</h2>
+    <ol class="build">
+      <li><span class="n">0</span><div><h3>XML preset</h3><p class="muted">No mining, recipes, difficulty. A weekend; teaches the build-and-publish pipeline.</p></div></li>
+      <li class="first"><span class="n">1</span><div><h3>Airlock vertical slice — first real milestone</h3><p class="muted">One airlock, one seal, the whole loop: dust ingress → hidden wear → inspection → work order → repair with 2–3 tools → re-inspection → leak with a running cost. Success: players inspect unprompted and argue about "fix now vs. rest first."</p></div></li>
+      <li><span class="n">2</span><div><h3>Transport slice</h3><p class="muted">Mass and bulk for ~20 construction items, one cart on a path, one trolley hoist.</p></div></li>
+      <li><span class="n">3</span><div><h3>Logistics</h3><p class="muted">Manifests, resupply, prefab kits.</p></div></li>
+      <li><span class="n">4</span><div><h3>Landings &amp; regolith</h3><p class="muted">Plumes, landing pads, berms.</p></div></li>
+      <li><span class="n">5</span><div><h3>Life on base</h3><p class="muted">Food, power through the dark, construction, mobility, radiation.</p></div></li>
+      <li><span class="n">6</span><div><h3>Robots</h3><p class="muted">LArRE overhaul: path robots running mission programs.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Open questions</h2>
+    <table>
+      <thead><tr><th>Question</th><th>Current guess</th></tr></thead>
+      <tbody>
+        <tr><td>Equator-style light cycle or south pole?</td><td>South pole, to match NASA's Moon Base</td></tr>
+        <tr><td>Depend on third-party mods (vehicles, server racks)?</td><td>Only StationeersLaunchPad; talk to authors first</td></tr>
+        <tr><td>How much food is grown vs. shipped?</td><td>Shipped baseline; crops for supplement and morale</td></tr>
+        <tr><td>Does the existing wear mechanic cover structures and devices?</td><td>Partly; the Wear mod extends it</td></tr>
+        <tr><td>Who carries out manifests?</td><td>Players by choice; robots for absent players</td></tr>
+        <tr><td>How are faults kept survivable?</td><td>Hand-written fault cards first</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Get involved</h2>
+    <p>Code mods are C# loaded through BepInEx and StationeersLaunchPad; the preset is plain XML. A Python reference model is the source of truth for rates, and the C# port is tested against it.</p>
+    <p>Source, issues and discussion: <a href="https://github.com/radnavle/StationeersLunarMod">github.com/radnavle/StationeersLunarMod</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Independent fan project inspired by NASA's Moon Base plans. Not affiliated with NASA or RocketWerkz.</div>
+</footer>
+</body>
+</html>
